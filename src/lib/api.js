@@ -16,15 +16,16 @@ export async function api(path, { method = "GET", body } = {}) {
   return data;
 }
 
+export const SPORTS = ["football", "cricket", "badminton", "tennis", "basketball"];
+
 // Where each role lands after login.
 export const dashboardPath = (role) => `/dashboard/${role}`;
 
 // Only allow redirects inside our own site ("/x"), never "//evil.com".
 export const safeRedirect = (path) => (path?.startsWith("/") && !path.startsWith("//") ? path : null);
 
-export const formatSlot = (slot) => {
-  const fmt = (h) => `${h % 12 || 12}${h < 12 || h === 24 ? "am" : "pm"}`;
-  return `${fmt(slot)} - ${fmt(slot + 1)}`;
-};
+// 18 -> "6pm", 0 or 24 -> "12am"
+export const formatHour = (h) => `${h % 12 || 12}${h < 12 || h === 24 ? "am" : "pm"}`;
+export const formatSlot = (slot) => `${formatHour(slot)} - ${formatHour(slot + 1)}`;
 
 export const taka = (n) => `৳${Number(n).toLocaleString("en-IN")}`;
